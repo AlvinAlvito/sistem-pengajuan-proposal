@@ -1,0 +1,114 @@
+<mxfile host="app.diagrams.net" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36" version="29.3.0">
+  <diagram id="flow-1" name="Flowchart">
+    <mxGraphModel dx="1783" dy="971" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1100" pageHeight="850" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="lane_pemohon" parent="1" style="swimlane;horizontal=0;startSize=32;fillColor=#e0f2fe;strokeColor=#0ea5e9;fontColor=#0f172a;" value="PEMOHON (PUBLIK)" vertex="1">
+          <mxGeometry height="920" width="590" x="20" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="p_start" parent="lane_pemohon" style="shape=mxgraph.flowchart.terminator;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0ea5e9;" value="Mulai" vertex="1">
+          <mxGeometry height="60" width="130" x="235" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="p_open" parent="lane_pemohon" style="shape=mxgraph.flowchart.process;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0ea5e9;" value="Buka website" vertex="1">
+          <mxGeometry height="50" width="200" x="200" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="p_form" parent="lane_pemohon" style="shape=mxgraph.flowchart.data;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0ea5e9;" value="Isi form pengajuan proposal&#xa;- Data pemohon/lembaga&#xa;- Jenis proposal" vertex="1">
+          <mxGeometry height="80" width="260" x="170" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="p_check" parent="lane_pemohon" style="shape=mxgraph.flowchart.process;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0ea5e9;" value="Sistem cek kuota tanggal" vertex="1">
+          <mxGeometry height="50" width="200" x="200" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="p_decision" parent="lane_pemohon" style="shape=mxgraph.flowchart.decision;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0ea5e9;" value="Kuota tersedia?" vertex="1">
+          <mxGeometry height="90" width="120" x="240" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="p_full" parent="lane_pemohon" style="shape=mxgraph.flowchart.data;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#ef4444;" value="Tampilkan pesan&#xa;kuota penuh" vertex="1">
+          <mxGeometry height="60" width="220" x="40" y="540" as="geometry" />
+        </mxCell>
+        <mxCell id="p_generate" parent="lane_pemohon" style="shape=mxgraph.flowchart.process;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0ea5e9;" value="Generate nomor antrian&#xa;dan jadwal penyerahan" vertex="1">
+          <mxGeometry height="70" width="200" x="330" y="540" as="geometry" />
+        </mxCell>
+        <mxCell id="p_proof" parent="lane_pemohon" style="shape=mxgraph.flowchart.data;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0ea5e9;" value="Pemohon menerima bukti antrian&#xa;(nomor + tanggal + QR)" vertex="1">
+          <mxGeometry height="70" width="260" x="165" y="670" as="geometry" />
+        </mxCell>
+        <mxCell id="p_end" parent="lane_pemohon" style="shape=mxgraph.flowchart.terminator;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0ea5e9;" value="Selesai" vertex="1">
+          <mxGeometry height="80" width="150" x="220" y="790" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="lane_pemohon" source="p_start" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#0ea5e9;" target="p_open">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="lane_pemohon" source="p_open" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#0ea5e9;" target="p_form">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="lane_pemohon" source="p_form" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#0ea5e9;" target="p_check">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="lane_pemohon" source="p_check" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#0ea5e9;" target="p_decision">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="lane_pemohon" source="p_decision" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#ef4444;fontColor=#ef4444;" value="Tidak">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="215" y="540" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="lane_pemohon" source="p_decision" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#0ea5e9;fontColor=#0ea5e9;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;" target="p_generate" value="Ya">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="lane_pemohon" source="p_generate" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#0ea5e9;" target="p_proof">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="lane_pemohon" source="p_proof" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#0ea5e9;" target="p_end">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="WeGR0KUFDSD6scwPjCEX-2" parent="lane_pemohon" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Flowchart antrian" vertex="1">
+          <mxGeometry height="30" width="110" x="460" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_admin" parent="1" style="swimlane;horizontal=0;startSize=32;fillColor=#f1f5f9;strokeColor=#64748b;fontColor=#0f172a;" value="ADMIN / PETUGAS" vertex="1">
+          <mxGeometry height="920" width="580" x="670" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="a_start" parent="lane_admin" style="shape=mxgraph.flowchart.terminator;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#64748b;" value="Mulai" vertex="1">
+          <mxGeometry height="80" width="140" x="220" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="a_login" parent="lane_admin" style="shape=mxgraph.flowchart.data;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#64748b;" value="Admin login" vertex="1">
+          <mxGeometry height="50" width="160" x="210" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="a_view" parent="lane_admin" style="shape=mxgraph.flowchart.process;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#64748b;" value="Lihat daftar antrian hari ini" vertex="1">
+          <mxGeometry height="60" width="220" x="180" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="a_update" parent="lane_admin" style="shape=mxgraph.flowchart.process;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#64748b;" value="Update status antrian&#xa;Menunggu/Diproses/Selesai/Ditolak" vertex="1">
+          <mxGeometry height="80" width="260" x="160" y="390" as="geometry" />
+        </mxCell>
+        <mxCell id="a_quota" parent="lane_admin" style="shape=mxgraph.flowchart.process;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#64748b;" value="Atur kuota antrian harian" vertex="1">
+          <mxGeometry height="60" width="220" x="180" y="520" as="geometry" />
+        </mxCell>
+        <mxCell id="a_report" parent="lane_admin" style="shape=mxgraph.flowchart.process;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#64748b;" value="Lihat laporan harian/bulanan" vertex="1">
+          <mxGeometry height="60" width="220" x="180" y="630" as="geometry" />
+        </mxCell>
+        <mxCell id="a_end" parent="lane_admin" style="shape=mxgraph.flowchart.terminator;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#64748b;" value="Selesai" vertex="1">
+          <mxGeometry height="80" width="180" x="200" y="760" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="lane_admin" source="a_start" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#64748b;" target="a_login">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" edge="1" parent="lane_admin" source="a_login" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#64748b;" target="a_view">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" edge="1" parent="lane_admin" source="a_view" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#64748b;" target="a_update">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e12" edge="1" parent="lane_admin" source="a_update" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#64748b;" target="a_quota">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e13" edge="1" parent="lane_admin" source="a_quota" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#64748b;" target="a_report">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e14" edge="1" parent="lane_admin" source="a_report" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#64748b;" target="a_end">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="WeGR0KUFDSD6scwPjCEX-3" parent="lane_admin" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Flowchart antrian" vertex="1">
+          <mxGeometry height="30" width="110" x="450" y="30" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
